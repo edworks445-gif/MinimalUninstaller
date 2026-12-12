@@ -69,8 +69,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.BLACK);
-        getWindow().setNavigationBarColor(Color.BLACK);
+        getWindow().setStatusBarColor(Color.WHITE);
+        getWindow().setNavigationBarColor(Color.WHITE);
+        int flags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+        if (android.os.Build.VERSION.SDK_INT >= 26) flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+        getWindow().getDecorView().setSystemUiVisibility(flags);
         setContentView(buildUi());
         loadApps();
     }
@@ -84,7 +87,7 @@ public class MainActivity extends Activity {
     private View buildUi() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setBackgroundColor(Color.BLACK);
+        root.setBackgroundColor(Color.WHITE);
         root.setPadding(dp(16), dp(16), dp(16), dp(16));
 
         // Header row: title + select all
@@ -93,7 +96,7 @@ public class MainActivity extends Activity {
         header.setGravity(Gravity.CENTER_VERTICAL);
 
         title = new TextView(this);
-        title.setTextColor(Color.WHITE);
+        title.setTextColor(Color.BLACK);
         title.setTextSize(22);
         title.setText("Uninstaller");
         header.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -107,7 +110,7 @@ public class MainActivity extends Activity {
         search = new EditText(this);
         search.setHint("Search apps");
         search.setHintTextColor(Color.GRAY);
-        search.setTextColor(Color.WHITE);
+        search.setTextColor(Color.BLACK);
         search.setSingleLine(true);
         search.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
@@ -122,7 +125,7 @@ public class MainActivity extends Activity {
         // App list
         ListView list = new ListView(this);
         list.setDivider(null);
-        list.setBackgroundColor(Color.BLACK);
+        list.setBackgroundColor(Color.WHITE);
         adapter = new AppAdapter();
         list.setAdapter(adapter);
         list.setOnItemClickListener((parent, view, pos, id) -> {
@@ -139,8 +142,8 @@ public class MainActivity extends Activity {
         goBtn = new Button(this);
         goBtn.setAllCaps(false);
         goBtn.setTextSize(18);
-        goBtn.setTextColor(Color.BLACK);
-        goBtn.setBackgroundColor(Color.WHITE);
+        goBtn.setTextColor(Color.WHITE);
+        goBtn.setBackgroundColor(Color.BLACK);
         goBtn.setOnClickListener(v -> {
             if (running) stopQueue(); else startQueue();
         });
@@ -157,7 +160,7 @@ public class MainActivity extends Activity {
         Button b = new Button(this);
         b.setText(text);
         b.setAllCaps(false);
-        b.setTextColor(Color.WHITE);
+        b.setTextColor(Color.BLACK);
         b.setBackgroundColor(Color.TRANSPARENT);
         return b;
     }
@@ -347,7 +350,7 @@ public class MainActivity extends Activity {
                 row.addView(icon, new LinearLayout.LayoutParams(dp(36), dp(36)));
 
                 label = new TextView(MainActivity.this);
-                label.setTextColor(Color.WHITE);
+                label.setTextColor(Color.BLACK);
                 label.setTextSize(17);
                 label.setSingleLine(true);
                 label.setPadding(dp(14), 0, dp(8), 0);
